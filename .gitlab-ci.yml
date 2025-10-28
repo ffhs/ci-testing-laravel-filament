@@ -18,11 +18,10 @@ build:
 
 publish:
   stage: publish
-  image: alpine/git:latest
+  image: registry.gitlab.com/gitlab-org/gitlab-runner/alpine-git:latest
   before_script:
     - git config --global user.email "gitlab-ci@ffhs.ch"
     - git config --global user.name "GitLab CI"
-    # Configure GitHub remote with authentication
     - git remote remove github 2>/dev/null || true
     - git remote add github https://${GITHUB_TOKEN}@github.com/${GITHUB_REPO}.git
   script:
