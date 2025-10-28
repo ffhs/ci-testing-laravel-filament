@@ -20,6 +20,7 @@ publish:
   stage: publish
   image: alpine:latest
   before_script:
+    - apk add --no-cache git
     - git config --global user.email "gitlab-ci@ffhs.ch"
     - git config --global user.name "GitLab CI"
     - git remote remove github 2>/dev/null || true
