@@ -1,24 +1,24 @@
 stages:
   - build
   - publish
-build:
-  stage: build
-  image:
-    name: gcr.io/kaniko-project/executor:v1.23.2-debug
-    entrypoint: [""]
-  before_script:
-    - rm ./ca.crt
-    - cp /etc/gitlab-runner/certs/ca.crt ./ca.crt
-    - cat ./ca.crt >> /kaniko/ssl/certs/ca-certificates.crt
-  script:
-    - /kaniko/executor
-      --context "${CI_PROJECT_DIR}"
-      --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
-      --destination "${CI_REGISTRY_IMAGE}:latest"
+#build:
+#  stage: build
+#  image:
+#    name: gcr.io/kaniko-project/executor:v1.23.2-debug
+#    entrypoint: [""]
+#  before_script:
+#    - rm ./ca.crt
+#    - cp /etc/gitlab-runner/certs/ca.crt ./ca.crt
+#    - cat ./ca.crt >> /kaniko/ssl/certs/ca-certificates.crt
+#  script:
+#    - /kaniko/executor
+#      --context "${CI_PROJECT_DIR}"
+#      --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
+#      --destination "${CI_REGISTRY_IMAGE}:latest"
 
 publish:
   stage: publish
-  image: registry.gitlab.com/gitlab-org/gitlab-runner/alpine-git:latest
+  image: alpine:latest
   before_script:
     - git config --global user.email "gitlab-ci@ffhs.ch"
     - git config --global user.name "GitLab CI"
