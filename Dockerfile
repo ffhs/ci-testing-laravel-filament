@@ -98,6 +98,7 @@ RUN sed -i "s/memory_limit = .*/memory_limit = 512M/" /etc/php/8.4/cli/php.ini \
 # Set working directory
 WORKDIR /var/www/html
 
+
 # Set proper permissions
 RUN chown -R www-data:www-data /var/www/html
 
