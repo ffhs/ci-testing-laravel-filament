@@ -1,5 +1,5 @@
 FROM debian:trixie-slim
-
+ 
 # Set environment variables
 ENV DEBIAN_FRONTEND=noninteractive \
     PHP_VERSION=8.4 \
